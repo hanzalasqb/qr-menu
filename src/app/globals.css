@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", sans-serif;
+  --color-ink: #14201b;
+  --color-muted: #55635c;
+  --color-paper: #f3f6f4;
+  --color-line: #dce3df;
+  --color-brand: var(--brand, #0b6b4f);
+  --color-on-brand: var(--on-brand, #ffffff);
+  --color-new: #f5b301;
+  --color-cook: #2f7de1;
+  --color-done: #1c9a62;
+  --color-danger: #b3261e;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(10 20 16 / 0.55); }
+}
+
+@layer components {
+  .btn, .btn-brand, .btn-plain, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold whitespace-nowrap transition-colors disabled:opacity-50; }
+  .btn-brand { @apply bg-brand text-on-brand hover:brightness-110; }
+  .btn-plain { @apply border border-line bg-white hover:bg-paper; }
+  .btn-danger { @apply bg-danger text-white hover:brightness-110; }
+  .field { @apply block min-h-11 w-full rounded-xl border border-[#b9c5bf] bg-white px-3 py-2 text-base text-ink placeholder:text-[#77857e]; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .panel { @apply rounded-2xl border border-line bg-white; }
+  .num { font-variant-numeric: tabular-nums; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+dialog.sheet { animation: rise 0.18s ease-out; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
