@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { call } from "./client";
 
-export function AuthForm({ signup = false }: { signup?: boolean }) {
+export function AuthForm({ signup = false, canSignup = true }: { signup?: boolean; canSignup?: boolean }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -41,10 +41,12 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
         {error && <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 font-medium text-danger">{error}</p>}
         <button className="btn-brand h-12" disabled={busy}>{signup ? "Create account" : "Log in"}</button>
       </form>
-      <p className="mt-6 text-muted">
-        {signup ? "Already set up? " : "New hotel? "}
-        <Link className="font-semibold text-brand underline" href={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link>
-      </p>
+      {canSignup && (
+        <p className="mt-6 text-muted">
+          {signup ? "Already set up? " : "New hotel? "}
+          <Link className="font-semibold text-brand underline" href={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link>
+        </p>
+      )}
     </main>
   );
 }

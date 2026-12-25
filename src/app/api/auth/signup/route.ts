@@ -3,6 +3,7 @@ import { get, run, transaction } from "@/lib/db";
 import { api, body, HttpError, rateLimit, text } from "@/lib/http";
 
 export const POST = api(async (req) => {
+  if (process.env.SIGNUP === "off") throw new HttpError(403, "New accounts are turned off on this demo.");
   rateLimit("signup", 20, 3600_000, "Too many new accounts. Try again later.");
   const data = await body(req);
   const hotel = text(data.hotel, "Hotel name", 60);

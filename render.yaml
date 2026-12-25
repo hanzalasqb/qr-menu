@@ -1,0 +1,22 @@
+# Free demo on render.com. The passwords are generated there: Dashboard > qr-menu-demo > Environment.
+services:
+  - type: web
+    name: qr-menu-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:host
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: SIGNUP
+        value: "off"
+      - key: DEMO_SECRET
+        generateValue: true
+      - key: DEMO_OWNER_PASSWORD
+        generateValue: true
+      - key: DEMO_KITCHEN_PASSWORD
+        generateValue: true

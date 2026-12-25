@@ -2,10 +2,14 @@
   "name": "qr-menu",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
+    "start:host": "node scripts/host.mjs",
     "seed": "node scripts/seed.mjs",
     "test": "node scripts/test-flow.mjs",
     "typecheck": "tsc --noEmit"

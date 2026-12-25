@@ -1,6 +1,6 @@
 // Creates one demo hotel with a menu, drawn pictures, 5 tables and two logins.
 // Safe to run again: it stops if the demo hotel already exists.
-import { randomBytes, randomUUID, scryptSync } from "node:crypto";
+import { createHmac, randomBytes, randomUUID, scryptSync } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -97,12 +97,16 @@ for (const [category, items] of Object.entries(menu)) {
       hotelId, categoryId, name, description, rupees * 100, await picture(hotelId, svg(art[key])), now);
   }
 }
+// With DEMO_SECRET set, table codes are the same after every reset, so printed QR codes keep working.
+const secret = process.env.DEMO_SECRET;
+const code = (n) =>
+  (secret ? createHmac("sha256", secret).update(`table-${n}`).digest().subarray(0, 16) : randomBytes(16)).toString("base64url");
 for (let n = 1; n <= 5; n++) {
   const id = add("INSERT INTO tables (hotel_id,label,created_at) VALUES (?,?,?)", hotelId, `Table ${String(n).padStart(2, "0")}`, now);
-  add("INSERT INTO qr_codes (table_id,token,created_at) VALUES (?,?,?)", id, randomBytes(16).toString("base64url"), now);
+  add("INSERT INTO qr_codes (table_id,token,created_at) VALUES (?,?,?)", id, code(n), now);
 }
 // Random passwords, because this server is open to everyone on the same Wi-Fi.
-const passwords = [randomBytes(6).toString("hex"), randomBytes(6).toString("hex")];
+const passwords = [process.env.DEMO_OWNER_PASSWORD, process.env.DEMO_KITCHEN_PASSWORD].map((p) => p || randomBytes(6).toString("hex"));
 const user = "INSERT INTO users (hotel_id,email,name,role,password_hash,created_at) VALUES (?,?,?,?,?,?)";
 add(user, hotelId, OWNER, "Demo owner", "owner", hash(passwords[0]), now);
 add(user, hotelId, "kitchen@demo.test", "Demo kitchen", "kitchen", hash(passwords[1]), now);

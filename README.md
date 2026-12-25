@@ -41,6 +41,15 @@ Tables: `hotels`, `users`, `sessions`, `tables`, `qr_codes`, `categories`, `menu
 Back up the `data` folder: it holds everything. `npm test` checks the whole flow against a
 throwaway database (run `npm run build` first).
 
+## Free online demo
+
+`render.yaml` sets up a free demo on render.com: New > Blueprint, then pick this repository.
+Passwords are created there, under the service's Environment tab.
+
+The free plan sleeps after 15 minutes without visitors (the next visit takes about a minute) and
+wipes orders, menu edits and pictures on every restart. The demo hotel then rebuilds itself with
+the same QR codes. This is for showing the product, not for a real hotel.
+
 ## Before going online
 
 Put it behind HTTPS, set the real address in Settings, and move to PostgreSQL if you need more than one server
